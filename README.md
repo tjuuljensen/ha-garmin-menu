@@ -129,6 +129,12 @@ and the key for this watch are in the same pair of name and value fields.
 If you see this message in a browser, that's expected. Your browser
 doesn't send the watch's key.
 
+**Changes to the HTTP header are not saved.** A known issue in Garmin
+Connect IQ can prevent changes to previously saved HTTP headers. This may
+affect you when replacing your watch’s menu key. See
+[GarminHomeAssistant issue #428](https://github.com/house-of-abbey/GarminHomeAssistant/issues/428)
+for details and updates.
+
 **Home Assistant can't read the menu (503).** Check that the filename in
 **Reconfigure** matches the file in `/config/data/garmin/` exactly. If you
 recently edited the menu, compare it with the [example menu][example-menu].
