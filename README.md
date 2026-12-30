@@ -35,10 +35,10 @@ from the watch or paired phone, and a free custom header in Connect IQ.
 ## Set up your first watch
 
 1. Create `/config/data/garmin/`. Save your menu there as
-   `garmin_iq_menu.json`. You can start with the
-   [example menu](examples/garmin_iq_menu.json). Replace the example light
-   and temperature sensor with your entity IDs. For more ideas, see the
-   [GarminHomeAssistant menu guide](https://github.com/house-of-abbey/GarminHomeAssistant#dashboard-definition).
+   `garmin_iq_menu.json`. If you need a starting point, copy the
+   [GarminHomeAssistant example menu][example-menu] into that file.
+   It uses the sun and weather entities available in most default
+   Home Assistant installations.
 2. Go to **Settings > Devices & services > Add integration > Garmin Menu**.
    Give the watch a distinct name. Enter just the filename and select **Submit**.
 3. Save the displayed key privately, then submit to finish setup. Home Assistant
@@ -60,8 +60,12 @@ use either free pair of name and value fields.
 | User supplied HTTP-Header 1: Value | The key alone, without quotes or a Bearer prefix |
 
 Enable **Clear the existing cache next time**. Save the settings, sync your
-watch and reopen the watch app. Check that the menu appears and shows a
-current value, such as the temperature.
+watch and reopen the watch app. If you used the example menu, check that
+**Sun** shows whether the sun is above or below the horizon.
+
+Once the menu appears on your watch, use the
+[GarminHomeAssistant menu guide](https://github.com/house-of-abbey/GarminHomeAssistant#dashboard-definition)
+to customize it.
 
 **Keep the key private.** Connect IQ displays the value and can send custom
 headers with other requests. Use only trusted HTTPS destinations for both
@@ -127,7 +131,7 @@ doesn't send the watch's key.
 
 **Home Assistant can't read the menu (503).** Check that the filename in
 **Reconfigure** matches the file in `/config/data/garmin/` exactly. If you
-recently edited the menu, compare it with the [example menu](examples/garmin_iq_menu.json).
+recently edited the menu, compare it with the [example menu][example-menu].
 
 **Setup says "Invalid flow specified".** Close the setup window, refresh
 Home Assistant and start setup again. Save the new key before finishing.
@@ -135,3 +139,5 @@ Home Assistant and start setup again. Save the new key before finishing.
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Report a bug](https://github.com/tjuuljensen/ha-garmin-menu/issues)
 
 Garmin Menu is independent of Garmin, Home Assistant and the GarminHomeAssistant project.
+
+[example-menu]: https://github.com/house-of-abbey/GarminHomeAssistant/blob/main/config.small.json

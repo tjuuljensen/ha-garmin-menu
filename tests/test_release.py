@@ -1,4 +1,4 @@
-"""Check the installable payload, language resources and example."""
+"""Check the installable payload, language resources and README links."""
 
 import json
 import re
@@ -48,9 +48,17 @@ class ReleaseTest(unittest.TestCase):
             self.assertIn("{menu_key}", primary["config"]["step"][step]["description"])
         self.assertNotIn("use_public_file", str(primary))
 
-    def test_assets_and_example(self):
+    def test_assets_and_menu_privacy(self):
         for suffix, size in (("", 256), ("@2x", 512)):
             image = (COMPONENT / f"brand/icon{suffix}.png").read_bytes()
             self.assertEqual(struct.unpack(">II", image[16:24]), (size, size))
-        self.assertTrue(load(ROOT / "examples" / DEFAULT_FILENAME)["items"])
         self.assertFalse(list(COMPONENT.rglob(DEFAULT_FILENAME)))
+
+    def test_readme_local_links(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        links = re.findall(r"\]\(([^)]+)\)", readme)
+        links.extend(re.findall(r"^\[.+?\]: (\S+)", readme, re.MULTILINE))
+        for target in links:
+            path = target.split("#", 1)[0]
+            if path and "://" not in path:
+                self.assertTrue((ROOT / path).is_file(), path)
