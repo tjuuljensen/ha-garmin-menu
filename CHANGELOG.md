@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Updated the setup and troubleshooting guides to use GarminHomeAssistant's
+  example menu instead of a local copy. Thanks to [Philip Abbey](https://github.com/philipabbey)
+  for [PR #1](https://github.com/tjuuljensen/ha-garmin-menu/pull/1).
+- Clarified installation steps and how to move a public menu to private storage.
+- Added troubleshooting guidance for download errors and a
+  [Connect IQ issue](https://github.com/house-of-abbey/GarminHomeAssistant/issues/428)
+  that can prevent users from saving a replacement menu key.
+
 ## 0.2.0
 
 First public release of Garmin Menu.
